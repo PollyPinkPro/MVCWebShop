@@ -1,0 +1,27 @@
+﻿@model MVCWebShop.Models.CoffeeSortsCustomersViewModels;
+
+@{
+    ViewData["Title"] = "Overview";
+}
+
+
+<h1 style="color:chocolate;">Products And Customers Overview</h1>
+
+<h2 style="color:chocolate;">Our Customers</h2>
+
+@foreach(var customer in Model.Customers)
+{
+   
+  <partial name="_CustomerPartial" model="customer"></partial>
+}
+<br /><hr /><br />
+
+<h2 style="color:chocolate;">Avaible Coffee Sorts</h2>
+@foreach(var coffeeSort in Model.CoffeeSorts)
+{
+   
+    <partial name="_CoffeeSortPartial" model="coffeeSort"></partial>
+}
+<br />
+<hr />
+<br />

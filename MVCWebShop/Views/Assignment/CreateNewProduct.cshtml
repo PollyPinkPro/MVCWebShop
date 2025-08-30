@@ -1,0 +1,53 @@
+﻿@model MVCWebShop.Database.CoffeeSort
+
+@{
+    ViewData["Title"] = "CreateNewProduct";
+}
+
+<h1 style="color:chocolate">Create New Product</h1>
+
+@* <h4>CoffeeSort</h4> *@
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="CreateNewProduct">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Origin" class="control-label"></label>
+                <input asp-for="Origin" class="form-control" />
+                <span asp-validation-for="Origin" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RoastLevel" class="control-label"></label>
+                <input asp-for="RoastLevel" class="form-control" />
+                <span asp-validation-for="RoastLevel" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FlavorNotes" class="control-label"></label>
+                <input asp-for="FlavorNotes" class="form-control" />
+                <span asp-validation-for="FlavorNotes" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PricePerKg" class="control-label"></label>
+                <input asp-for="PricePerKg" class="form-control" />
+                <span asp-validation-for="PricePerKg" class="text-danger"></span>
+            </div>
+            <div class="form-group m-2">
+                <input type="submit" value="Add new item" class="btn btn-outline-info" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
